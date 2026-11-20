@@ -96,7 +96,7 @@
   .entry .sub { color: var(--ink-soft); font-size: 14.5px; grid-column: 1; }
   .entry .when { color: var(--ink-faint); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  .pub { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .pub { display: grid; grid-template-columns: 1fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
   .pub:last-child { border-bottom: none; }
   .pub-thumb {
     width: 150px; height: 96px; border-radius: 8px; background: var(--bg-soft);
@@ -273,12 +273,9 @@
   <section id="publications">
     <h2 class="section-title">Publications</h2>
 
-    <!-- 최신순. 논문을 추가할 땐 .pub 블록을 복사해서 내용만 바꾸세요.
-         썸네일 이미지가 없으면 <div class="pub"> 를 <div class="pub no-thumb"> 로 바꾸고
-         그 안의 <div class="pub-thumb">FIGURE</div> 줄을 지우면 텍스트만 깔끔하게 나옵니다. -->
+    <!-- 최신순. 논문을 추가할 땐 .pub 블록을 복사해서 내용만 바꾸세요. -->
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">LQ-rPPG: A Label-Quantized Coarse-to-Fine Learning Framework for Remote Physiological Measurement</p>
         <p class="pub-authors"><span class="me">JS Lee</span>, S Noh, C Sung, H Myung</p>
@@ -291,7 +288,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">LSTC-rPPG: Long Short-Term Convolutional Network for Remote Photoplethysmography</p>
         <p class="pub-authors"><span class="me">JS Lee</span>, G Hwang, M Ryu, SJ Lee</p>
@@ -303,19 +299,17 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Weighted Knowledge Distillation of Attention-LRCN for Recognizing Affective States from PPG Signals</p>
         <p class="pub-authors">J Choi, G Hwang, <span class="me">JS Lee</span>, M Ryu, SJ Lee</p>
         <p class="pub-venue">Expert Systems with Applications, 2023</p>
         <div class="pub-links">
-          <a href="#">Paper</a>
+          <a href="#">Paper</a><a href="https://github.com/ziiho08/Attention-LRCN" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Attention-LRCN: Long-Term Recurrent Convolutional Network for Stress Detection from Photoplethysmography</p>
         <p class="pub-authors">J Choi, <span class="me">JS Lee</span>, M Ryu, G Hwang, SJ Lee</p>
@@ -327,7 +321,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Machine Learning–Based Automatic Rating for Cardinal Symptoms of Parkinson Disease</p>
         <p class="pub-authors">KW Park, EJ Lee, <span class="me">JS Lee</span>, J Jeong, N Choi, S Jo, M Jung, JY Do, et al.</p>
@@ -339,7 +332,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Fuzzy Support Vector Machine-Based Personalizing Method to Address the Inter-Subject Variance Problem of Physiological Signals in a Driver Monitoring System</p>
         <p class="pub-authors">M Choi, M Seo, <span class="me">JS Lee</span>, SW Kim</p>
@@ -351,7 +343,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">QRS Detection Method Based on Fully Convolutional Networks for Capacitive Electrocardiogram</p>
         <p class="pub-authors"><span class="me">JS Lee</span>, SJ Lee, M Choi, M Seo, SW Kim</p>
@@ -363,7 +354,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Fetal QRS Detection Based on Convolutional Neural Networks in Noninvasive Fetal Electrocardiogram</p>
         <p class="pub-authors"><span class="me">JS Lee</span>, M Seo, SW Kim, M Choi</p>
@@ -375,7 +365,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Adaptive Noise Reduction Algorithm to Improve R Peak Detection in ECG Measured by Capacitive ECG Sensors</p>
         <p class="pub-authors">M Seo, M Choi, <span class="me">JS Lee</span>, SW Kim</p>
@@ -387,7 +376,6 @@
     </div>
 
     <div class="pub">
-      <div class="pub-thumb">FIGURE</div>
       <div>
         <p class="pub-title">Adaptive Noise Reduction of Multichannel Signals Obtained by Capacitive ECG Sensors</p>
         <p class="pub-authors">M Seo, <span class="me">JS Lee</span>, SW Kim, M Choi</p>
