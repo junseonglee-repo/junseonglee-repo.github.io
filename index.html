@@ -131,6 +131,15 @@
   .skills dt { font-weight: 600; color: var(--ink); }
   .skills dd { margin: 0; color: var(--ink-soft); }
 
+  /* 더보기(접기) — 스크립트가 5개 초과 항목에 .folded 를 붙입니다 */
+  .folded { display: none !important; }
+  .more-btn {
+    margin-top: 14px; padding: 7px 14px; cursor: pointer;
+    background: none; border: 1px solid var(--rule); border-radius: 8px;
+    font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--accent);
+  }
+  .more-btn:hover { background: var(--accent-soft); }
+
   .cv-btn { display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: #fff; padding: 11px 22px; border-radius: 9px; font-size: 15px; font-weight: 600; }
   .cv-btn:hover { background: #00487e; text-decoration: none; }
   .cv-note { font-size: 14px; color: var(--ink-faint); margin: 12px 0 0; }
@@ -502,6 +511,35 @@
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(s => io.observe(s));
+
+  // 더보기: 처음 LIMIT개만 보이고 나머지는 버튼으로 펼칩니다.
+  // 스크립트가 꺼져 있으면 전체 목록이 그대로 보입니다.
+  const LIMIT = 5;
+  function foldList(items, anchor) {
+    if (items.length <= LIMIT) return;
+    const extra = items.slice(LIMIT);
+    const section = anchor.closest('section');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-btn';
+    const set = (open) => {
+      extra.forEach(el => el.classList.toggle('folded', !open));
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : `Show ${extra.length} more`;
+    };
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      // 접을 때 섹션 제목이 화면 위로 밀려나 있으면 다시 보이게 합니다.
+      if (!open && section.getBoundingClientRect().top < 0) section.scrollIntoView();
+    });
+    set(false);
+    anchor.after(btn);
+  }
+  const pubs = [...document.querySelectorAll('#publications .pub')];
+  if (pubs.length) foldList(pubs, pubs[pubs.length - 1]);
+  const patentList = document.querySelector('#patents .stack');
+  if (patentList) foldList([...patentList.children], patentList);
 </script>
 
 </body>
