@@ -134,11 +134,14 @@
   /* 더보기(접기) — 스크립트가 5개 초과 항목에 .folded 를 붙입니다 */
   .folded { display: none !important; }
   .more-btn {
-    margin-top: 14px; padding: 7px 14px; cursor: pointer;
-    background: none; border: 1px solid var(--rule); border-radius: 8px;
-    font-family: var(--sans); font-size: 13.5px; font-weight: 500; color: var(--accent);
+    display: block; width: 100%; margin-top: 16px; padding: 11px 16px; cursor: pointer;
+    background: var(--accent-soft); border: 1px solid #d3e3f1; border-radius: 9px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.01em; text-align: center;
   }
-  .more-btn:hover { background: var(--accent-soft); }
+  .more-btn:hover { background: #d9e8f4; }
+  .more-btn::after { content: " \25BE"; }
+  .more-btn[aria-expanded="true"]::after { content: " \25B4"; }
 
   .cv-btn { display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: #fff; padding: 11px 22px; border-radius: 9px; font-size: 15px; font-weight: 600; }
   .cv-btn:hover { background: #00487e; text-decoration: none; }
@@ -525,7 +528,7 @@
     const set = (open) => {
       extra.forEach(el => el.classList.toggle('folded', !open));
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Show less' : `Show ${extra.length} more`;
+      btn.textContent = open ? 'Show less' : 'Show more';
     };
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
